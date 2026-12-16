@@ -50,6 +50,8 @@ public:
     task_manager_module(tasks::task_manager& tm) noexcept : tasks::task_manager::module(tm, "snapshot") {}
 };
 
+struct backup_location_info;
+
 } // snapshot namespace
 
 // Reading the snapshot creation and expiration times requires parsing the
@@ -166,6 +168,9 @@ public:
     // Lists the committed cluster snapshots from the snapshot catalog, so any
     // node gives the same answer. A snapshot taken per node is not listed.
     future<std::vector<cluster_snapshot_info>> list_cluster_snapshots();
+
+    future<std::vector<db::snapshot::backup_location_info>>
+    list_global_backups(std::vector<snapshot_dc_location> locations, std::unordered_multimap<sstring, sstring>, sstring tag);
 
     future<> disable_all_operations();
 
